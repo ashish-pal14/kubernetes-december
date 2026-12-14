@@ -1,0 +1,17 @@
+apiVersion: v1
+
+kind: Pod
+
+metadata:
+  name: admin-web-pod
+  namespace: admin-web
+  labels:
+    app1: admin-web-pod
+
+spec:
+  containers:
+    - name: admin-web
+      image: ashishpal14/admin-web
+      envFrom:
+        - configMapRef:
+            name: admin-web-config-map

@@ -1,0 +1,13 @@
+apiVersion: v1
+
+kind: ConfigMap
+
+metadata:
+  name: admin-web-config-map
+  namespace: admin-web
+
+data:
+  ASPNETCORE_URLS: http://0.0.0.0:3071
+  Service__PublicOrigin: http://localhost:3071
+  Service__ApiBaseUrl: http://admin-api-service.admin-api.svc.cluster.local:3072
+  Service__ApiAccessKey: your-long-secret-key

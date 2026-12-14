@@ -1,0 +1,27 @@
+apiVersion: apps/v1
+
+kind: Deployment
+
+metadata:
+  name: admin-web-replicas
+  namespace: admin-web
+  #labels:
+  # app: admin-web   # parent label inside the deployment and replicas are optional
+
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: admin-web
+
+  template:
+    metadata:
+      labels:
+        app: admin-web
+    spec:
+      containers:
+        - name: admin-web
+          image: ashishpal14/admin-web
+          envFrom:
+            - configMapRef:
+                name: admin-web-config-map

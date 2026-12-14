@@ -1,0 +1,17 @@
+apiVersion: v1
+
+kind: Pod
+
+metadata:
+  name: admin-api-pod
+  namespace: admin-api
+  labels:
+    app: admin-api-pod
+
+spec:
+  containers:
+    - name: admin-api
+      image: ashishpal14/admin-api
+      envFrom:
+        - configMapRef:
+            name: admin-api-config-map

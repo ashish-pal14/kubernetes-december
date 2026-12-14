@@ -1,0 +1,17 @@
+apiVersion: v1
+
+kind: ConfigMap
+
+metadata:
+  name: admin-api-config-map
+  namespace: admin-api
+
+data:
+  ConnectionStrings__TransportDb: Server=host.minikube.internal,1433;Database=TransportDB;User Id=sa;Password=Password@123;TrustServerCertificate=True;
+  ASPNETCORE_URLS: http://0.0.0.0:3072
+  Kestrel__Endpoints__Http__Url: http://0.0.0.0:3072
+
+  ApiAccess__SharedKey: your-long-secret-key
+  Cors__AllowedOrigins__0: http://localhost:3071
+  #Cors__AllowedOrigins__1: http://localhost:7012
+  Auth__SigningKey: Rwmg9Ip5uVp5QI5GA2OCsmhSNmfdCJUmXyNmC5726avvHFOo/JcJQbEHC16tnX5y
