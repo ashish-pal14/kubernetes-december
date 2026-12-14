@@ -9,7 +9,7 @@ metadata:
 spec:
   type: NodePort
   selector:
-    app: admin-api-pod
+    app: admin-api
   ports:
     - port: 3072
       targetPort: 3072
