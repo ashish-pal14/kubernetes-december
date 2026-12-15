@@ -1,0 +1,19 @@
+apiVersion: v1
+
+kind: Pod
+
+metadata:
+  name: transport-pod
+  namespace: transport-db
+  labels:
+    app: transport-db
+
+spec:
+  containers:
+    - name: transport-db
+      image: ashishpal14/transport-db
+      ports:
+        - containerPort: 1433
+      envFrom:
+        - configMapRef:
+            name: transport-db-configmap
