@@ -1,0 +1,27 @@
+apiVersion: apps/v1
+
+kind: Deployment
+
+metadata:
+  name: transport-db-deploy
+  namespace: transport-db
+  labels:
+    app: transport-db   # parent label inside the deployment and replicas are optional
+
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: transport-db
+
+  template:
+    metadata:
+      labels:
+        app: transport-db
+    spec:
+      containers:
+        - name: transport-db
+          image: ashishpal14/transport-db         
+          envFrom:
+            - configMapRef:
+                name: transport-db-configmap
