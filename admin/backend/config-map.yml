@@ -8,8 +8,8 @@ metadata:
 
 data:
   #ConnectionStrings__TransportDb: Server=host.minikube.internal,1433;Database=TransportDB;User Id=sa;Password=Password@123;TrustServerCertificate=True;
-  #ConnectionStrings__TransportDb: Server=transport-db-service.transport-db.svc.cluster.local,1433;Database=TransportDB;User Id=sa;Password=Password@123;TrustServerCertificate=True;    #we  need to use this when we have the service 
-  ConnectionStrings__TransportDb: Server=10.244.2.20,1433;Database=TransportDB;User Id=sa;Password=Password@123;TrustServerCertificate=True;   #when we have the pod without the service we need to get connect with the ip and port 
+  ConnectionStrings__TransportDb: Server=transport-db-service.transport-db.svc.cluster.local,1433;Database=TransportDB;User Id=sa;Password=Password@123;TrustServerCertificate=True;    #we  need to use this when we have the service 
+  # ConnectionStrings__TransportDb: Server=10.244.2.20,1433;Database=TransportDB;User Id=sa;Password=Password@123;TrustServerCertificate=True;   #when we have the pod without the service we need to get connect with the ip and port 
   ASPNETCORE_URLS: http://0.0.0.0:3072
   Kestrel__Endpoints__Http__Url: http://0.0.0.0:3072
 
