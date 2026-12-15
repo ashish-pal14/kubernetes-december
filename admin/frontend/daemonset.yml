@@ -1,0 +1,23 @@
+apiVersion: apps/v1
+
+kind: DaemonSet
+
+metadata:
+  name: admin-web-damoenset
+  namespace: admin-web
+
+spec:
+  selector:
+    matchLabels:
+      app: admin-web
+  template:
+    metadata:
+      labels:
+        app: admin-web
+    spec:
+      containers:
+        - name: admin-web-daemon
+          image: ashishpal14/admin-web
+          envFrom:
+            - configMapRef:
+                name: admin-web-config-map

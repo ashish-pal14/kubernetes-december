@@ -1,0 +1,26 @@
+apiVersion: apps/v1
+
+kind: StatefulSet
+
+metadata:
+  name: transport-db-stateful
+  namespace: transport-db
+
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: transport-db
+  template:
+    metadata:
+      labels:
+        app: transport-db
+    spec:
+      containers:
+        - name: transport-db-cont
+          image: ashishpal14/transport-db
+          port:
+            - containerPort: 1433
+          envFrom:
+            - configMapRef:
+                name: transport-db-configmap

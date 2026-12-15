@@ -7,7 +7,7 @@ metadata:
   namespace: transport-db
 
 spec:
-  type: NodePort
+  type: ClusterIP
   selector:
     app: transport-db
   ports:
