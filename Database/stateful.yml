@@ -19,8 +19,8 @@ spec:
       containers:
         - name: transport-db-cont
           image: ashishpal14/transport-db
-          port:
-            - containerPort: 1433
+          # port:
+          #   - containerPort: 1433
           envFrom:
             - configMapRef:
                 name: transport-db-configmap

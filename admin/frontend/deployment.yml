@@ -3,7 +3,7 @@ apiVersion: apps/v1
 kind: Deployment
 
 metadata:
-  name: admin-web-replicas
+  name: admin-web-deployment
   namespace: admin-web
   #labels:
   # app: admin-web   # parent label inside the deployment and replicas are optional
